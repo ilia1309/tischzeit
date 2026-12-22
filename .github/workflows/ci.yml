@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+      - name: Page scripts have no syntax errors
+        run: for f in src/tischzeit/static/*.js; do node --check "$f"; done
+      - name: Published reading scores can be reproduced from the saved model answers
+        run: |
+          uv run python evals/eval_reading.py wiki
+          git diff --exit-code evals/results/reading-wiki.json
+      - name: Every solver plan passes the independent checker
+        run: uv run python evals/eval_planning.py --no-model --strict

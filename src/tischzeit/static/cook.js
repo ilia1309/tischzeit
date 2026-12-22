@@ -1,11 +1,11 @@
-import { timeline } from "./timeline.js";
-import { api, clock, h, nowMinutes, span } from "./util.js";
+import { runSheet, timeline } from "./timeline.js";
+import { api, clock, fill, h, nowMinutes, span } from "./util.js";
 
 /**
  * Cooking: what to do now, and a new plan whenever the kitchen does not follow the old one.
  * A rehearsal runs the same code on a fast clock.
  */
-export function startCooking(root, { plan, dishes, kitchen, rehearse, onStop }) {
+export function startCooking(root, { plan, dishes, kitchen, rehearse, list, onStop }) {
   const wished = plan.serve;
   const started = new Map(); // key -> start
   const finished = new Map(); // key -> end
@@ -93,7 +93,7 @@ export function startCooking(root, { plan, dishes, kitchen, rehearse, onStop }) 
     const focus = document.activeElement?.closest(".cook") ? document.activeElement.textContent : null;
     const all = finished.size === steps.size;
     const late = ready.some((x) => t - x.start >= 3);
-    root.replaceChildren(
+    fill(root, 
       h("header", {},
         h("div", {}, h("h2", {}, all ? "Everything is ready" : rehearse ? "Rehearsal, one minute per second" : "Cooking"),
           h("p", { className: "clock" }, clock(t))),
@@ -107,7 +107,7 @@ export function startCooking(root, { plan, dishes, kitchen, rehearse, onStop }) 
         !ready.length && !running().length && h("p", {}, "Nothing to do right now.")),
       late && !busy && h("div", { className: "row" }, h("p", {}, "You are a little behind."), h("button", { type: "button", onclick: () => replan("Plan updated.") }, "Plan again from now")),
       !all && next && h("p", { className: "facts" }, `Next at ${clock(next.start)}: ${next.title} (${steps.get(next.key).d.name}).`),
-      h("div", { className: "sheet", style: { "margin-top": "1.25rem" } }, timeline(plan, dishes, kitchen, { done: finished, running: new Set(running()) })));
+      h("div", { className: "sheet", style: { "margin-top": "1.25rem" } }, list ? runSheet(plan, dishes, { done: finished }) : timeline(plan, dishes, kitchen, { done: finished, running: new Set(running()) })));
     if (focus) [...root.querySelectorAll("button")].find((b) => b.textContent === focus && !b.disabled)?.focus();
   }
 

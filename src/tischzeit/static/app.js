@@ -1,6 +1,6 @@
 import { startCooking } from "./cook.js";
 import { runSheet, timeline } from "./timeline.js";
-import { STATIONS, api, clock, day, h, nowMinutes, span } from "./util.js";
+import { STATIONS, api, clock, day, fill, h, nowMinutes, span } from "./util.js";
 
 const $ = (id) => document.getElementById(id);
 const store = "tischzeit";
@@ -20,7 +20,7 @@ function changed() {
 /* ---------- kitchen ---------- */
 const SIZES = [["cooks", "People cooking", 1, 4], ["burners", "Burners", 0, 8], ["oven_shelves", "Oven shelves", 0, 4]];
 function drawKitchen() {
-  $("kitchen").replaceChildren(...SIZES.map(([k, label, lo, hi]) => {
+  fill($("kitchen"), ...SIZES.map(([k, label, lo, hi]) => {
     const step = (by) => { state.kitchen[k] = Math.min(hi, Math.max(lo, state.kitchen[k] + by)); out.textContent = state.kitchen[k]; changed(); };
     const out = h("output", {}, String(state.kitchen[k]));
     return h("div", { className: "stepper" }, h("span", {}, label), h("div", {},
@@ -34,7 +34,7 @@ function drawDishes() {
   state.dishes.forEach((d) => { d.color = `var(--d${d.hue})`; });
   $("empty").hidden = state.dishes.length > 0;
   $("sample").hidden = state.dishes.length > 0;
-  $("dishes").replaceChildren(...state.dishes.map((d) => {
+  fill($("dishes"), ...state.dishes.map((d) => {
     const n = estimates(d);
     return h("li", { className: "dish", style: { "--c": d.color } }, h("i"), h("h3", {}, d.name),
       h("p", {}, `${d.steps.length} steps. `, n > 0 && h("span", { className: "check" }, `${n} ${n === 1 ? "time is an estimate" : "times are estimates"}`)),
@@ -113,7 +113,7 @@ async function readPhoto(file) {
 function review(d) {
   const titles = new Map(d.steps.map((s) => [s.id, s.title]));
   const source = { recipe: "from the recipe", you: "set by you", guess: "estimate" };
-  $("review").replaceChildren(
+  fill($("review"), 
     h("h2", { id: "review-title" }, d.name),
     h("p", { className: "facts" }, "Each step shows the recipe line it came from. Correct whatever is wrong."),
     ...d.notes.map((n) => h("p", { className: "check" }, n)),
@@ -163,7 +163,7 @@ async function makePlan() {
     if (mine !== ticket) return;
     plan = null;
     root.hidden = false;
-    root.replaceChildren(h("h2", {}, "No plan yet"), h("p", { className: "check" }, e.message));
+    fill(root, h("h2", {}, "No plan yet"), h("p", { className: "check" }, e.message));
   }
 }
 
@@ -175,12 +175,12 @@ function drawPlan() {
   const cook = (rehearse) => {
     document.querySelector(".setup").hidden = true;
     root.hidden = true;
-    startCooking($("cook"), { plan, dishes: state.dishes, kitchen: state.kitchen, rehearse, onStop: () => {
+    startCooking($("cook"), { plan, dishes: state.dishes, kitchen: state.kitchen, rehearse, list: state.view === "list", onStop: () => {
       document.querySelector(".setup").hidden = false; root.hidden = false; makePlan();
     } });
   };
   root.hidden = false;
-  root.replaceChildren(
+  fill(root, 
     h("header", {},
       h("div", {}, h("h2", {}, `Start at ${clock(plan.start)} ${day(plan.start)}`.trim()),
         h("p", { className: "facts" }, `${span(plan.serve - plan.start)} in total, ${span(busy)} of it hands-on. `,

@@ -8,8 +8,15 @@ export function h(tag, props = {}, ...children) {
     else if (k in el && k !== "list") el[k] = v;
     else el.setAttribute(k, v);
   }
-  el.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  el.append(...present(children));
   return el;
+}
+
+const present = (children) => children.flat().filter((c) => c !== null && c !== undefined && c !== false);
+
+/** Replace everything inside an element. */
+export function fill(el, ...children) {
+  el.replaceChildren(...present(children));
 }
 
 /** Minutes since midnight today, shown as a clock time. */

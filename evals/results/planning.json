@@ -1,0 +1,486 @@
+{
+ "model": "qwen3-vl:8b-instruct",
+ "summary": {
+  "countdown": {
+   "dinners": 18,
+   "without_a_clash": 2,
+   "broken_rules_per_dinner": 3.94,
+   "mean_length_min": 166
+  },
+  "solver": {
+   "dinners": 18,
+   "without_a_clash": 18,
+   "broken_rules_per_dinner": 0,
+   "mean_length_min": 173
+  }
+ },
+ "rows": [
+  {
+   "dinner": 0,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "oven temperature",
+    "oven temperature",
+    "hands",
+    "hands"
+   ],
+   "length": 127
+  },
+  {
+   "dinner": 0,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 172
+  },
+  {
+   "dinner": 1,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 127
+  },
+  {
+   "dinner": 1,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 129
+  },
+  {
+   "dinner": 2,
+   "dishes": [
+    "Sunday roast chicken",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 2,
+   "dishes": [
+    "Sunday roast chicken",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 3,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 75
+  },
+  {
+   "dinner": 3,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 85
+  },
+  {
+   "dinner": 4,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 4,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 5,
+   "dishes": [
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "burners",
+    "hands",
+    "burners"
+   ],
+   "length": 38
+  },
+  {
+   "dinner": 5,
+   "dishes": [
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 38
+  },
+  {
+   "dinner": 6,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 75
+  },
+  {
+   "dinner": 6,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 75
+  },
+  {
+   "dinner": 7,
+   "dishes": [
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 7,
+   "dishes": [
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 8,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "oven temperature",
+    "oven temperature",
+    "hands",
+    "hands"
+   ],
+   "length": 127
+  },
+  {
+   "dinner": 8,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 172
+  },
+  {
+   "dinner": 9,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "oven temperature",
+    "oven temperature",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 9,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 10,
+   "dishes": [
+    "Sunday roast chicken",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "hands"
+   ],
+   "length": 127
+  },
+  {
+   "dinner": 10,
+   "dishes": [
+    "Sunday roast chicken",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 130
+  },
+  {
+   "dinner": 11,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "hands"
+   ],
+   "length": 127
+  },
+  {
+   "dinner": 11,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 127
+  },
+  {
+   "dinner": 12,
+   "dishes": [
+    "Sunday roast chicken",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "hands",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 12,
+   "dishes": [
+    "Sunday roast chicken",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 13,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "hands"
+   ],
+   "length": 75
+  },
+  {
+   "dinner": 13,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 75
+  },
+  {
+   "dinner": 14,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands"
+   ],
+   "length": 75
+  },
+  {
+   "dinner": 14,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 75
+  },
+  {
+   "dinner": 15,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 15,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 253
+  },
+  {
+   "dinner": 16,
+   "dishes": [
+    "Green beans with almonds",
+    "Apfelrotkohl",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "hands",
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 16,
+   "dishes": [
+    "Green beans with almonds",
+    "Apfelrotkohl",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 255
+  },
+  {
+   "dinner": 17,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "burners",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 253
+  },
+  {
+   "dinner": 17,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 255
+  }
+ ]
+}

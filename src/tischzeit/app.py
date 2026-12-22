@@ -114,7 +114,16 @@ def plan(req: PlanRequest) -> Plan:
     return result
 
 
-app.mount("/", StaticFiles(directory=HERE / "static", html=True), name="static")
+class Fresh(StaticFiles):
+    """Let the browser ask for changes every time, so an update is never half old."""
+
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers["Cache-Control"] = "no-cache"
+        return response
+
+
+app.mount("/", Fresh(directory=HERE / "static", html=True), name="static")
 
 
 def main() -> None:

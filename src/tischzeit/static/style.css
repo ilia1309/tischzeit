@@ -93,6 +93,7 @@ button.quiet:hover { text-decoration: underline; }
 .empty { max-width: 46ch; font-size: 1.1875rem; }
 
 /* ---------- plan ---------- */
+.plan, .cook { min-width: 0; }
 .plan > header, .cook > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1rem; }
 .facts { color: var(--soft); max-width: 70ch; }
 .notes { margin: 0 0 1rem; display: grid; gap: .35rem; max-width: 75ch; }
@@ -104,9 +105,9 @@ button.quiet:hover { text-decoration: underline; }
 .key i.full { background: var(--ink); }
 
 .sheet { overflow-x: auto; background: var(--enamel); border-radius: 14px; padding: 0 1rem 1rem; }
-.grid { position: relative; display: grid; min-width: max-content; }
+.grid { position: relative; display: grid; }
 .grid > .head { font: 600 1.0625rem/1.2 "Barlow Sign", sans-serif; padding: 1rem .5rem .6rem; color: var(--c, var(--ink)); align-self: end; }
-.grid > .time { font-variant-numeric: tabular-nums; font-size: .9375rem; color: var(--soft); padding-right: .75rem; border-top: 1px solid var(--line); text-align: right; }
+.grid > .time { font-variant-numeric: tabular-nums; font-size: .9375rem; color: var(--soft); padding-right: .75rem; border-top: 1px solid var(--line); text-align: right; position: sticky; left: -1rem; z-index: 1; background: var(--enamel); }
 .grid > .rule { border-top: 1px solid var(--line); pointer-events: none; }
 .bar {
   margin: 1px 3px; border-radius: 6px; padding: 1px .5rem; font-size: .9375rem; line-height: 1.25; min-width: 0; overflow: hidden;

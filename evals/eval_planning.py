@@ -3,7 +3,9 @@
 All three get the same steps and the same kitchen. The independent checker counts broken rules.
 Dinners are combinations of the dishes in evals/dishes.json, cooked in different kitchens.
 
-Usage: uv run python evals/eval_planning.py [--no-model]
+Usage: uv run python evals/eval_planning.py [--no-model] [--strict]
+--no-model skips the language model and leaves the saved results alone.
+--strict fails if any solver plan breaks a rule.
 """
 
 from __future__ import annotations
@@ -135,6 +137,8 @@ def main() -> None:
         json.dumps(out, indent=1, ensure_ascii=False), "utf-8"
     )
     print(json.dumps(summary, indent=1))
+    if "--strict" in sys.argv and summary["solver"]["without_a_clash"] != len(dinners):
+        sys.exit("A solver plan breaks a rule.")
 
 
 if __name__ == "__main__":
