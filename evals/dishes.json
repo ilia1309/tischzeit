@@ -33,7 +33,7 @@
    },
    {
     "id": 3,
-    "title": "Prepare herb butter",
+    "title": "Mix butter and thyme",
     "lines": [
      6
     ],
@@ -50,7 +50,7 @@
    },
    {
     "id": 4,
-    "title": "Rub butter on chicken",
+    "title": "Rub butter mixture on chicken",
     "lines": [
      6
     ],
@@ -93,7 +93,8 @@
     "station": "oven",
     "oven_c": 200,
     "after": [
-     5
+     5,
+     4
     ],
     "wait": "can_wait",
     "minutes_from": "recipe",
@@ -145,8 +146,7 @@
     "oven_c": null,
     "after": [
      7,
-     8,
-     4
+     8
     ],
     "wait": "right_away",
     "minutes_from": "guess",
@@ -176,7 +176,7 @@
     "lines": [
      2
     ],
-    "minutes": 10,
+    "minutes": 5,
     "hands_on": true,
     "station": "counter",
     "oven_c": null,
@@ -204,7 +204,7 @@
    },
    {
     "id": 4,
-    "title": "Steam dry and roughen the potatoes",
+    "title": "Drain and steam dry the potatoes",
     "lines": [
      6
     ],
@@ -221,7 +221,7 @@
    },
    {
     "id": 5,
-    "title": "Heat the oil in the oven",
+    "title": "Heat oil in oven tray",
     "lines": [
      7
     ],
@@ -391,7 +391,7 @@
   "steps": [
    {
     "id": 1,
-    "title": "Hobeln den Rotkohl",
+    "title": "Den Rotkohl putzen und fein hobeln",
     "lines": [
      3
     ],
@@ -406,7 +406,7 @@
    },
    {
     "id": 2,
-    "title": "Schälen und würfeln die Äpfel",
+    "title": "Äpfel schälen und würfeln",
     "lines": [
      4
     ],
@@ -421,7 +421,7 @@
    },
    {
     "id": 3,
-    "title": "Hacken der Zwiebel",
+    "title": "Zwiebel fein hacken",
     "lines": [
      4
     ],
@@ -436,7 +436,7 @@
    },
    {
     "id": 4,
-    "title": "Dünsten der Zwiebel",
+    "title": "Butterschmalz erhitzen und Zwiebel andünsten",
     "lines": [
      5
     ],
@@ -445,6 +445,8 @@
     "station": "burner",
     "oven_c": null,
     "after": [
+     1,
+     2,
      3
     ],
     "wait": "right_away",
@@ -453,7 +455,7 @@
    },
    {
     "id": 5,
-    "title": "Braten von Rotkohl und Äpfeln",
+    "title": "Rotkohl und Äpfel mitbraten",
     "lines": [
      6
     ],
@@ -470,7 +472,24 @@
    },
    {
     "id": 6,
-    "title": "Schmoren des Apfelrotkohls",
+    "title": "Mit Apfelsaft und Essig ablöschen und Nelken zugeben",
+    "lines": [
+     7
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     5
+    ],
+    "wait": "right_away",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 7,
+    "title": "Schmoren",
     "lines": [
      7
     ],
@@ -479,15 +498,15 @@
     "station": "burner",
     "oven_c": null,
     "after": [
-     5
+     6
     ],
     "wait": "can_wait",
     "minutes_from": "recipe",
     "flags": []
    },
    {
-    "id": 7,
-    "title": "Abschmecken mit Salz und Zucker",
+    "id": 8,
+    "title": "Mit Salz und Zucker abschmecken",
     "lines": [
      8
     ],
@@ -496,9 +515,7 @@
     "station": "counter",
     "oven_c": null,
     "after": [
-     6,
-     1,
-     2
+     7
     ],
     "wait": "soon",
     "minutes_from": "guess",
@@ -663,8 +680,8 @@
     "station": "burner",
     "oven_c": null,
     "after": [
-     4,
      6,
+     4,
      8
     ],
     "wait": "soon",
@@ -731,7 +748,8 @@
     "station": "burner",
     "oven_c": null,
     "after": [
-     2
+     2,
+     1
     ],
     "wait": "right_away",
     "minutes_from": "guess",
@@ -798,8 +816,7 @@
     "oven_c": null,
     "after": [
      4,
-     6,
-     1
+     6
     ],
     "wait": "soon",
     "minutes_from": "guess",
