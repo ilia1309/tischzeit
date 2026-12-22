@@ -125,3 +125,14 @@ def test_one_stated_time_is_not_used_as_proof_for_two_steps(model):
                  s(3, "Roast", [5], 50, "oven", [2], 220)))  # fmt: skip
     dish = reader.read_recipe(RECIPE, repair=False)
     assert [x.minutes_from for x in dish.steps] == ["guess", "recipe", "recipe"]
+
+
+def test_lines_broken_by_a_printed_page_are_joined():
+    text = "Soup\n1 onion\n2 carrots\nFry the onion for 5\nminutes, until soft.\nBlend."
+    assert reader.split_lines(text) == [
+        "Soup",
+        "1 onion",
+        "2 carrots",
+        "Fry the onion for 5 minutes, until soft.",
+        "Blend.",
+    ]

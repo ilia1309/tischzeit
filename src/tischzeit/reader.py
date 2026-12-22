@@ -100,7 +100,10 @@ _PREHEAT = re.compile(
 def split_lines(text: str) -> list[str]:
     """Split a recipe into short lines: one sentence each."""
     out: list[str] = []
-    for raw in text.replace("\r", "\n").split("\n"):
+    text = text.replace("\r\n", "\n").replace("\r", "\n")
+    # Printed pages break lines inside a sentence: "fry the onion for 5 / minutes, until soft".
+    text = re.sub(r"(?<=[^\s.!?:;])[ \t]*\n[ \t]*(?=[a-zäöüß])", " ", text)
+    for raw in text.split("\n"):
         raw = re.sub(r"\s+", " ", raw).strip()
         if not raw:
             continue
