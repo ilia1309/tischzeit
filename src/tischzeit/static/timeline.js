@@ -25,7 +25,7 @@ export function timeline(plan, dishes, kitchen, state = {}) {
   const row = new Map(marks.map((m, i) => [m, i + 2]));
   const heights = marks.slice(1).map((m, i) => Math.round(Math.min(120, Math.max(30, (m - marks[i]) * 4))));
   const lanes = dishes.map((d) => ({ d, ...columns(plan.tasks.filter((t) => t.dish === d.id)) }));
-  const cols = ["4.25rem", ...lanes.flatMap((l) => Array(l.count).fill(`minmax(8rem, 1fr)`)), "5.25rem", `${Math.max(3.5, kitchen.burners * 0.9 + 1)}rem`, "3.75rem"];
+  const cols = ["4.25rem", ...lanes.flatMap((l) => Array(l.count).fill(`minmax(7rem, 1fr)`)), "5.25rem", `${Math.max(3.5, kitchen.burners * 0.9 + 1)}rem`, "3.75rem"];
   const grid = h("div", { className: "grid", style: {
     "grid-template-columns": cols.join(" "),
     "grid-template-rows": `auto ${heights.map((x) => `minmax(${x}px, auto)`).join(" ")} auto`,
