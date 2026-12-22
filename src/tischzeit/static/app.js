@@ -1,6 +1,6 @@
 import { startCooking } from "./cook.js";
 import { runSheet, timeline } from "./timeline.js";
-import { STATIONS, api, clock, day, fill, h, nowMinutes, span } from "./util.js";
+import { STATIONS, api, clock, day, fill, h, nowMinutes, span, toCelsius, toggleDegrees, unit, warm } from "./util.js";
 
 const $ = (id) => document.getElementById(id);
 const store = "tischzeit";
@@ -121,9 +121,9 @@ function review(d) {
     h("ol", { className: "steps" }, d.steps.map((s) => {
       const tag = h("span", { className: `tag ${s.minutes_from}` }, source[s.minutes_from]);
       const mine = () => { s.minutes_from = "you"; tag.className = "tag you"; tag.textContent = source.you; };
-      const temp = h("label", { hidden: s.station !== "oven" }, h("input", { type: "number", min: 50, max: 300, value: s.oven_c ?? "", onchange: (e) => {
-        s.oven_c = Math.min(300, Math.max(50, Math.round(Number(e.target.value)) || 180)); e.target.value = s.oven_c;
-      } }), "°C");
+      const temp = h("label", { hidden: s.station !== "oven" }, h("input", { type: "number", min: warm(50), max: warm(300), value: s.oven_c ? warm(s.oven_c) : "", onchange: (e) => {
+        s.oven_c = Math.min(300, Math.max(50, Math.round(toCelsius(Number(e.target.value) || warm(180))))); e.target.value = warm(s.oven_c);
+      } }), unit());
       return h("li", { className: "step" },
         h("h3", {}, s.title),
         s.lines.length > 0 && h("blockquote", {}, s.lines.map((n) => d.lines[n - 1]).join(" ")),
@@ -132,7 +132,7 @@ function review(d) {
           h("label", {}, h("input", { type: "number", min: 1, max: 1440, value: s.minutes, onchange: (e) => {
             s.minutes = Math.min(1440, Math.max(1, Math.round(Number(e.target.value)) || 1)); e.target.value = s.minutes; mine();
           } }), "min"), tag,
-          h("select", { ariaLabel: "Place", onchange: (e) => { s.station = e.target.value; s.oven_c = s.station === "oven" ? s.oven_c ?? 180 : null; temp.hidden = s.station !== "oven"; temp.firstChild.value = s.oven_c ?? ""; } },
+          h("select", { ariaLabel: "Place", onchange: (e) => { s.station = e.target.value; s.oven_c = s.station === "oven" ? s.oven_c ?? 180 : null; temp.hidden = s.station !== "oven"; temp.firstChild.value = s.oven_c ? warm(s.oven_c) : ""; } },
             Object.entries(STATIONS).map(([v, label]) => h("option", { value: v, selected: v === s.station }, label))),
           temp,
           h("label", {}, h("input", { type: "checkbox", checked: s.hands_on, onchange: (e) => { s.hands_on = e.target.checked; } }), "Keeps me busy")),
@@ -142,6 +142,10 @@ function review(d) {
   $("review").showModal();
   $("review").scrollTop = 0;
 }
+
+const showUnit = () => { $("degrees").textContent = `Oven in ${unit()}`; };
+$("degrees").onclick = () => { toggleDegrees(); showUnit(); if (plan) drawPlan(); };
+showUnit();
 
 /* ---------- plan ---------- */
 function serveMinutes() {

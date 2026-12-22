@@ -153,6 +153,10 @@ seconds and then uses the best plan it has.
 
 - Estimated times are guesses by a language model. The plan is only as good as they are.
 - The app has English labels. It was built with recipes in English and German; the held-out test is English only.
+  The rules that find times and temperatures also know Spanish, French, Portuguese, Italian, Dutch, Polish and Turkish,
+  but only from short test sentences, not from whole recipes.
+- Oven temperatures are shown in °C or °F and times as 19:00 or 7:00 pm, depending on your browser. The plan itself
+  counts in Celsius. Fahrenheit is rounded to the usual steps of 25.
 - "After" links between steps can be seen but not edited in the page. You can edit times, places and who is busy.
 - Putting a dish into the oven or taking it out counts as no work. Oven shelves are counted, not measured.
 - It is a planner and not a food safety tool. Check meat and fish with a thermometer.

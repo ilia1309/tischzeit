@@ -1,5 +1,5 @@
 import { runSheet, timeline } from "./timeline.js";
-import { api, clock, fill, h, nowMinutes, span } from "./util.js";
+import { api, clock, fill, h, nowMinutes, oven as degrees, span } from "./util.js";
 
 /**
  * Cooking: what to do now, and a new plan whenever the kitchen does not follow the old one.
@@ -102,7 +102,7 @@ export function startCooking(root, { plan, dishes, kitchen, rehearse, list, onSt
           h("button", { type: "button", onclick: stop }, "Stop cooking"))),
       h("p", { role: "status" }, busy ? "Planning again…" : message),
       all ? h("p", { className: "empty" }, "Take it to the table. Guten Appetit!") : h("div", { className: "now" },
-        oven && h("article", { className: "job", style: { "--c": "var(--soft)" } }, h("p", {}, "Oven"), h("h3", {}, `Set it to ${oven.oven_c} °C`), h("p", {}, `Needed at ${clock(oven.end)}`)),
+        oven && h("article", { className: "job", style: { "--c": "var(--soft)" } }, h("p", {}, "Oven"), h("h3", {}, `Set it to ${degrees(oven.oven_c)}`), h("p", {}, `Needed at ${clock(oven.end)}`)),
         running().map(job), ready.map(due),
         !ready.length && !running().length && h("p", {}, "Nothing to do right now.")),
       late && !busy && h("div", { className: "row" }, h("p", {}, "You are a little behind."), h("button", { type: "button", onclick: () => replan("Plan updated.") }, "Plan again from now")),

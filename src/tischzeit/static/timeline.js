@@ -1,4 +1,4 @@
-import { clock, h, span } from "./util.js";
+import { clock, h, oven as degrees, span } from "./util.js";
 
 /** Place overlapping steps of one dish side by side. */
 function columns(tasks) {
@@ -63,7 +63,7 @@ export function timeline(plan, dishes, kitchen, state = {}) {
     const oven = on.filter((t) => t.station === "oven");
     const dots = (n, total) => Array.from({ length: Math.max(n, total) }, (_, k) => h("i", { className: k < n ? "on" : "" }));
     const use = (text, label, ...content) => h("div", { className: "use", role: "img", ariaLabel: label }, ...(content.length ? content : [text]));
-    const ovenText = oven.length ? `${oven[0].oven_c ?? 180} °C` : heat ? `heat to ${heat.oven_c}` : "";
+    const ovenText = oven.length ? degrees(oven[0].oven_c ?? 180) : heat ? `heat to ${degrees(heat.oven_c)}` : "";
     put(use(ovenText, ovenText ? `Oven: ${ovenText}` : "Oven off"), i + 2, i + 3, col);
     const b = on.filter((t) => t.station === "burner").length, w = on.filter((t) => t.hands_on).length;
     put(use("", `${b} of ${kitchen.burners} burners`, ...dots(b, kitchen.burners)), i + 2, i + 3, col + 1);
@@ -76,7 +76,7 @@ export function timeline(plan, dishes, kitchen, state = {}) {
 export function runSheet(plan, dishes, state = {}) {
   const dish = new Map(dishes.map((d) => [d.id, d]));
   const items = [
-    ...plan.preheats.map((p, i) => ({ start: p.start, preheat: i, title: `${i ? "Change the oven to" : "Preheat the oven to"} ${p.oven_c} °C` })),
+    ...plan.preheats.map((p, i) => ({ start: p.start, preheat: i, title: `${i ? "Change the oven to" : "Preheat the oven to"} ${degrees(p.oven_c)}` })),
     ...plan.tasks,
   ].sort((a, b) => a.start - b.start);
   return h("ol", { className: "list" },

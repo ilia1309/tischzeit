@@ -19,11 +19,38 @@ export function fill(el, ...children) {
   el.replaceChildren(...present(children));
 }
 
+/** 7:05 pm or 19:05, whichever the browser's language uses. */
+const twelve = new Intl.DateTimeFormat(navigator.language, { hour: "numeric" }).resolvedOptions().hour12;
+
 /** Minutes since midnight today, shown as a clock time. */
 export function clock(min) {
   const m = ((Math.floor(min) % 1440) + 1440) % 1440;
+  if (twelve) return `${Math.floor(m / 60) % 12 || 12}:${String(m % 60).padStart(2, "0")} ${m < 720 ? "am" : "pm"}`;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 }
+
+// The plan always counts in Celsius. Only the page translates.
+const saved = () => { try { return localStorage.getItem("tischzeit-degrees"); } catch { return null; } };
+let degrees = saved() ?? (/-(US|BS|BZ|KY|LR|PW|FM|MH)$/i.test(navigator.language) ? "F" : "C");
+
+export function toggleDegrees() {
+  degrees = degrees === "C" ? "F" : "C";
+  try { localStorage.setItem("tischzeit-degrees", degrees); } catch { /* the choice lasts until the page closes */ }
+}
+
+export const unit = () => `°${degrees}`;
+
+/** A temperature as a number in the chosen unit. Ovens in Fahrenheit are set in steps of 25. */
+export function warm(c) {
+  if (degrees === "C") return c;
+  const f = c * 1.8 + 32;
+  return f < 275 ? Math.round(f / 5) * 5 : Math.round(f / 25) * 25;
+}
+
+/** Back to Celsius, in the steps of 5 the planner uses for recipes in Fahrenheit. */
+export const toCelsius = (value) => (degrees === "C" ? value : Math.round((value - 32) / 1.8 / 5) * 5);
+
+export const oven = (c) => `${warm(c)} ${unit()}`;
 
 export function day(min) {
   const d = Math.floor(min / 1440);
