@@ -43,7 +43,7 @@ There is also a [dark version](docs/screenshots/plan-dark.png).
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TB
     P[Photo] -->|local vision model copies the text| T[Recipe text]
     T --> N[Numbered lines]
     N -->|local model, JSON schema| S[Steps with cited lines]
