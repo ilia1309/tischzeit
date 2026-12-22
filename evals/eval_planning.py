@@ -133,9 +133,9 @@ def main() -> None:
             "mean_length_min": round(mean(r.get("length", 0) for r in mine)),
         }
     out = {"model": llm.MODEL, "summary": summary, "rows": rows}
-    (HERE / "results" / "planning.json").write_text(
-        json.dumps(out, indent=1, ensure_ascii=False), "utf-8"
-    )
+    if "model" in planners:
+        text = json.dumps(out, indent=1, ensure_ascii=False)
+        (HERE / "results" / "planning.json").write_text(text, "utf-8")
     print(json.dumps(summary, indent=1))
     if "--strict" in sys.argv and summary["solver"]["without_a_clash"] != len(dinners):
         sys.exit("A solver plan breaks a rule.")
