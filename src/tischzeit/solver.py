@@ -192,8 +192,8 @@ def plan_preheats(tasks: list[Task], kitchen: Kitchen, now: int | None) -> list[
         if temp != current:
             lead = kitchen.preheat if current is None else kitchen.oven_change
             begin = t.start - lead
-            if now is not None:
-                begin = max(begin, min(now, t.start))
+            if now is not None and t.start > now:
+                begin = max(begin, now)
             if free is not None:
                 begin = max(begin, free)
             out.append(Preheat(start=begin, end=t.start, oven_c=temp))

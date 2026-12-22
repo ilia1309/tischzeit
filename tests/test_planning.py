@@ -188,3 +188,13 @@ def test_replanning_mid_dinner_also_passes(case, seed, delay):
         if p["rule"] in ("order", "serving", "steps")
     ]
     assert late == []
+
+
+def test_preheating_is_not_moved_into_the_past_or_shifted_after_it_happened():
+    ds = [dish("a", step(1, 60, station="oven", oven=200))]
+    late = make_plan(ds, Kitchen(), serve=65, now=0)
+    assert late.preheats[0].start == 0
+    again = make_plan(
+        ds, Kitchen(), serve=65, now=30, fixed=[Fixed(key="a/1", start=5, minutes=60)]
+    )
+    assert again.preheats[0].start == -7

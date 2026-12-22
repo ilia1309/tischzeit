@@ -263,12 +263,13 @@ def _fix_order(dish: Dish, issues: list[str]) -> None:
             issues.append(f'No step needs step {s.id} "{s.title}". Which step uses its result?')
 
 
-_NOT_FOOD = {
-    "with", "into", "from", "over", "until", "oven", "heat", "cook", "place", "prepare", "serve", "make",
-    "cool", "rest", "stir", "pour", "chop", "slice", "boil", "roast", "bake", "simmer", "season", "water",
-    "remaining", "mixture", "dish", "bowl", "plate", "schneiden", "hacken", "kochen", "backen", "rühren",
-    "zugeben", "eine", "einen", "unter", "ofen", "topf", "pfanne", "wasser",
-}  # fmt: skip
+_NOT_FOOD = set(
+    """
+    with into from over until oven heat cook place prepare serve make cool rest stir pour
+    chop slice boil roast bake simmer season water remaining mixture dish bowl plate
+    schneiden hacken kochen backen rühren zugeben eine einen unter ofen topf pfanne wasser
+    """.split()
+)
 
 
 def _foods(title: str) -> set[str]:
