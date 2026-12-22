@@ -213,7 +213,7 @@ def _warnings(dishes: list[Dish], tasks: list[Task], serving: int, wished: int) 
         for s in d.steps:
             for a in s.after:
                 gap = at[key(d, s)].start - at[f"{d.id}/{a}"].end
-                if gap > WAIT_LIMIT[by_id[a].wait]:
+                if gap > WAIT_LIMIT[by_id[a].wait] + 3:
                     out.append(
                         f"{d.name}: “{by_id[a].title}” stands {gap} min before the next step."
                     )

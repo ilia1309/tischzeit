@@ -56,7 +56,8 @@ Rules for steps:
 - Split work from waiting. "Fry the onions for 5 minutes, then simmer for 30 minutes" is two steps.
 - Include preparation that the ingredient list asks for (peel, chop, grate) as steps.
 - Leave out preheating the oven and serving. The planner does that.
-- title: short, starts with a verb, names the food, in the language of the recipe.
+- title: short, says what to do with which food, in the language of the recipe
+  ("Chop the onion", in German "Zwiebel hacken").
 - lines: the numbers of the recipe lines this step comes from.
 - minutes: the time in the recipe. For a range use the longer time. "3 minutes per side" is 6.
   If the recipe gives no time, estimate for a home cook.
@@ -254,10 +255,43 @@ def _fix_order(dish: Dish, issues: list[str]) -> None:
                 issues.append(f"Steps {a} and {s.id} wait for each other.")
     # Everything a cook prepares ends up in the dish, so loose ends lead to the last step.
     last = dish.steps[-1]
+    _link_by_food(dish, reaches)
     used = {a for s in dish.steps for a in s.after}
     for s in dish.steps[:-1]:
         if s.id not in used and not reaches(last.id, s.id):
             last.after.append(s.id)
+            issues.append(f'No step needs step {s.id} "{s.title}". Which step uses its result?')
+
+
+_NOT_FOOD = {
+    "with", "into", "from", "over", "until", "oven", "heat", "cook", "place", "prepare", "serve", "make",
+    "cool", "rest", "stir", "pour", "chop", "slice", "boil", "roast", "bake", "simmer", "season", "water",
+    "remaining", "mixture", "dish", "bowl", "plate", "schneiden", "hacken", "kochen", "backen", "rühren",
+    "zugeben", "eine", "einen", "unter", "ofen", "topf", "pfanne", "wasser",
+}  # fmt: skip
+
+
+def _foods(title: str) -> set[str]:
+    words = re.findall(r"[a-zäöüßéèî]{4,}", title.lower())
+    return {w[:5] for w in words if w not in _NOT_FOOD}
+
+
+def _link_by_food(dish: Dish, reaches: Callable[[int, int], bool]) -> None:
+    """Models often forget that something prepared early goes into a step in the middle.
+
+    If a step is used only by the very last step, or by none, link it to the next step that
+    names the same food: "Rub butter on the chicken" has to come before "Roast the chicken".
+    """
+    last = dish.steps[-1]
+    for i, s in enumerate(dish.steps[:-1]):
+        users = {x.id for x in dish.steps if s.id in x.after}
+        if users - {last.id}:
+            continue
+        for later in dish.steps[i + 1 : -1]:
+            if _foods(s.title) & _foods(later.title):
+                if not reaches(s.id, later.id):
+                    later.after.append(s.id)
+                break
 
 
 def _check_minutes(s: Step, lines: list[str], cited: list[int], issues: list[str]) -> None:

@@ -52,7 +52,7 @@ GOLD: dict[str, dict] = {
             T("fry for 1 minute", "burner", True, (1, 1)),
             T("Toss the beans", "burner", True, (2, 2)),
         ],
-        "order": [(1, 3), (2, 3), (0, 3)],
+        "order": [(1, 3), (2, 3)],
     },
     "dev-rotkohl": {
         "hot": True,

@@ -1,0 +1,650 @@
+{
+ "model": "qwen3-vl:8b-instruct",
+ "set": "dev",
+ "total": {
+  "model": {
+   "steps found": [
+    32,
+    32
+   ],
+   "time": [
+    24,
+    25
+   ],
+   "station": [
+    31,
+    32
+   ],
+   "hands": [
+    30,
+    32
+   ],
+   "oven": [
+    3,
+    3
+   ],
+   "order": [
+    16,
+    22
+   ],
+   "label": [
+    0,
+    0
+   ]
+  },
+  "checked": {
+   "steps found": [
+    32,
+    32
+   ],
+   "time": [
+    25,
+    25
+   ],
+   "station": [
+    31,
+    32
+   ],
+   "hands": [
+    31,
+    32
+   ],
+   "oven": [
+    3,
+    3
+   ],
+   "order": [
+    17,
+    22
+   ],
+   "label": [
+    25,
+    25
+   ]
+  },
+  "full": {
+   "steps found": [
+    32,
+    32
+   ],
+   "time": [
+    25,
+    25
+   ],
+   "station": [
+    31,
+    32
+   ],
+   "hands": [
+    31,
+    32
+   ],
+   "oven": [
+    3,
+    3
+   ],
+   "order": [
+    17,
+    22
+   ],
+   "label": [
+    25,
+    25
+   ]
+  }
+ },
+ "recipes": {
+  "dev-roast-chicken": {
+   "model": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     4,
+     4
+    ]
+   },
+   "full": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     4,
+     4
+    ]
+   }
+  },
+  "dev-potatoes": {
+   "model": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     3,
+     5
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     4,
+     5
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     4,
+     4
+    ]
+   },
+   "full": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     4,
+     5
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     4,
+     4
+    ]
+   }
+  },
+  "dev-beans": {
+   "model": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     3
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     3
+    ],
+    "label": [
+     4,
+     4
+    ]
+   },
+   "full": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     4,
+     4
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     3
+    ],
+    "label": [
+     4,
+     4
+    ]
+   }
+  },
+  "dev-rotkohl": {
+   "model": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     4
+    ],
+    "label": [
+     3,
+     3
+    ]
+   },
+   "full": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     4
+    ],
+    "label": [
+     3,
+     3
+    ]
+   }
+  },
+  "dev-panna-cotta": {
+   "model": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     4,
+     5
+    ],
+    "station": [
+     5,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     5,
+     5
+    ],
+    "station": [
+     5,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     5,
+     5
+    ]
+   },
+   "full": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     5,
+     5
+    ],
+    "station": [
+     5,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     3,
+     4
+    ],
+    "label": [
+     5,
+     5
+    ]
+   }
+  },
+  "dev-salmon": {
+   "model": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     5,
+     5
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     3
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     5,
+     5
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     3,
+     3
+    ],
+    "label": [
+     5,
+     5
+    ]
+   },
+   "full": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     5,
+     5
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     3,
+     3
+    ],
+    "label": [
+     5,
+     5
+    ]
+   }
+  }
+ }
+}

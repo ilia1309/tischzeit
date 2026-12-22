@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tischzeit</title>
+<meta name="description" content="Several recipes, one plan, everything on the table together.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Tischzeit</h1>
+  <p>Several recipes, one plan, everything on the table together.</p>
+</header>
+
+<main>
+  <section class="setup" aria-label="Your dinner">
+    <div class="sign">
+      <label for="serve">Dinner is at</label>
+      <input id="serve" type="time" value="19:00" required>
+    </div>
+
+    <fieldset class="kitchen">
+      <legend>Your kitchen</legend>
+      <div id="kitchen"></div>
+    </fieldset>
+
+    <div class="menu">
+      <h2>What are you cooking?</h2>
+      <ol id="dishes" class="dishes"></ol>
+      <div id="empty" class="empty">
+        <p>Add two or more recipes. The plan shows when to start each step so that nothing clashes.</p>
+      </div>
+      <div class="row">
+        <button id="add" class="primary" type="button">Add a recipe</button>
+        <button id="sample" type="button">Try a sample dinner</button>
+      </div>
+      <p id="model" class="hint" role="status"></p>
+    </div>
+  </section>
+
+  <section id="plan" class="plan" aria-label="Your plan" hidden></section>
+  <section id="cook" class="cook" aria-label="Cooking" hidden></section>
+</main>
+
+<dialog id="adder" aria-labelledby="adder-title">
+  <form method="dialog">
+    <h2 id="adder-title">Add a recipe</h2>
+    <label for="text">Paste the recipe, with its ingredients</label>
+    <textarea id="text" rows="12" spellcheck="false"></textarea>
+    <p id="reading" class="hint" role="status"></p>
+    <div class="row">
+      <button id="read" class="primary" type="button">Read recipe</button>
+      <label class="button" for="photo">Use a photo</label>
+      <input id="photo" type="file" accept="image/*" class="unseen">
+      <button value="close">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="review" aria-labelledby="review-title"></dialog>
+
+<footer>
+  <p>Recipes are read by a model on this computer. Times marked “estimate” are not in your recipe. Check meat and fish with a thermometer.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

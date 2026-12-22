@@ -1,0 +1,511 @@
+[
+ {
+  "id": "roast-chicken",
+  "name": "Sunday roast chicken",
+  "lines": [
+   "Sunday roast chicken",
+   "Serves 4. Total time: about 2 hours",
+   "1 chicken (1.6 kg), 1 lemon, 40 g soft butter, 4 sprigs thyme, 2 onions cut into wedges, salt",
+   "Take the chicken out of the fridge 30 minutes before roasting.",
+   "Preheat the oven to 200 °C (400 °F).",
+   "Mix the butter with the thyme leaves and a teaspoon of salt, then rub it all over the chicken.",
+   "Put the onion wedges in a roasting tin, set the chicken on top and tuck the halved lemon inside.",
+   "Roast for 75 minutes, until the juices run clear.",
+   "Lift the chicken onto a board and let it rest for 15 minutes.",
+   "Meanwhile put the tin on the stove, add 200 ml stock and simmer the gravy for 5 minutes, stirring.",
+   "Carve and serve with the gravy."
+  ],
+  "steps": [
+   {
+    "id": 1,
+    "title": "Take chicken out of fridge",
+    "lines": [
+     4
+    ],
+    "minutes": 30,
+    "hands_on": false,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 3,
+    "title": "Prepare herb butter",
+    "lines": [
+     6
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     1
+    ],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 4,
+    "title": "Rub butter on chicken",
+    "lines": [
+     6
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     3
+    ],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 5,
+    "title": "Prepare roasting tin with onions",
+    "lines": [
+     7
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     1
+    ],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 6,
+    "title": "Roast chicken",
+    "lines": [
+     8
+    ],
+    "minutes": 75,
+    "hands_on": false,
+    "station": "oven",
+    "oven_c": 200,
+    "after": [
+     5
+    ],
+    "wait": "can_wait",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 7,
+    "title": "Let chicken rest",
+    "lines": [
+     9
+    ],
+    "minutes": 15,
+    "hands_on": false,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     6
+    ],
+    "wait": "soon",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 8,
+    "title": "Simmer gravy",
+    "lines": [
+     10
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     6
+    ],
+    "wait": "soon",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 9,
+    "title": "Carve chicken and serve with gravy",
+    "lines": [
+     11
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     7,
+     8,
+     4
+    ],
+    "wait": "right_away",
+    "minutes_from": "guess",
+    "flags": []
+   }
+  ],
+  "serve_hot": true,
+  "notes": []
+ },
+ {
+  "id": "potatoes",
+  "name": "Crispy roast potatoes",
+  "lines": [
+   "Crispy roast potatoes",
+   "1 kg floury potatoes, peeled and cut into chunks",
+   "4 tbsp sunflower oil",
+   "Heat the oven to 220°C.",
+   "Boil the potatoes in salted water for 10 minutes.",
+   "Drain them and let them steam dry for 5 minutes, then shake the pan to roughen the edges.",
+   "Pour the oil into a tray and heat it in the oven for 5 minutes.",
+   "Tip the potatoes into the hot oil and roast for 45-50 minutes, turning once."
+  ],
+  "steps": [
+   {
+    "id": 1,
+    "title": "Peel and cut the potatoes",
+    "lines": [
+     2
+    ],
+    "minutes": 10,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 3,
+    "title": "Boil the potatoes",
+    "lines": [
+     5
+    ],
+    "minutes": 10,
+    "hands_on": false,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     1
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 4,
+    "title": "Steam dry and roughen the potatoes",
+    "lines": [
+     6
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     3
+    ],
+    "wait": "can_wait",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 5,
+    "title": "Heat the oil in the oven",
+    "lines": [
+     7
+    ],
+    "minutes": 5,
+    "hands_on": false,
+    "station": "oven",
+    "oven_c": 220,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 6,
+    "title": "Roast the potatoes",
+    "lines": [
+     8
+    ],
+    "minutes": 50,
+    "hands_on": false,
+    "station": "oven",
+    "oven_c": 220,
+    "after": [
+     4,
+     5
+    ],
+    "wait": "soon",
+    "minutes_from": "recipe",
+    "flags": []
+   }
+  ],
+  "serve_hot": true,
+  "notes": []
+ },
+ {
+  "id": "beans",
+  "name": "Green beans with almonds",
+  "lines": [
+   "Green beans with almonds",
+   "500 g green beans, trimmed; 40 g flaked almonds; 1 clove garlic, sliced; 1 tbsp butter",
+   "1. Toast the almonds in a dry frying pan for 3 minutes, stirring all the time.",
+   "Set aside.",
+   "2. Cook the beans in boiling water for 6 minutes and drain at once.",
+   "3. Melt the butter in the same frying pan, add the garlic and fry for 1 minute.",
+   "4. Toss the beans in the garlic butter for 2 minutes.",
+   "Scatter over the almonds and serve immediately."
+  ],
+  "steps": [
+   {
+    "id": 1,
+    "title": "Trim the green beans",
+    "lines": [
+     2
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 2,
+    "title": "Toast the almonds",
+    "lines": [
+     3
+    ],
+    "minutes": 3,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     1
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 3,
+    "title": "Cook the green beans",
+    "lines": [
+     5
+    ],
+    "minutes": 6,
+    "hands_on": false,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     1
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 4,
+    "title": "Melt butter and fry garlic",
+    "lines": [
+     6
+    ],
+    "minutes": 1,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     3
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 5,
+    "title": "Toss beans in garlic butter",
+    "lines": [
+     7
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     4
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 6,
+    "title": "Scatter almonds over beans",
+    "lines": [
+     8
+    ],
+    "minutes": 1,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     5,
+     2
+    ],
+    "wait": "soon",
+    "minutes_from": "guess",
+    "flags": []
+   }
+  ],
+  "serve_hot": true,
+  "notes": []
+ },
+ {
+  "id": "rotkohl",
+  "name": "Apfelrotkohl",
+  "lines": [
+   "Apfelrotkohl",
+   "1 Rotkohl (ca. 1 kg), 2 Äpfel, 1 Zwiebel, 2 EL Butterschmalz, 100 ml Apfelsaft, 3 EL Essig, 2 Nelken",
+   "Den Rotkohl putzen und fein hobeln.",
+   "Äpfel schälen und würfeln, die Zwiebel fein hacken.",
+   "Butterschmalz in einem großen Topf erhitzen und die Zwiebel darin 3 Minuten andünsten.",
+   "Rotkohl und Äpfel zugeben und 5 Minuten unter Rühren mitbraten.",
+   "Mit Apfelsaft und Essig ablöschen, die Nelken zugeben und zugedeckt bei kleiner Hitze 50 bis 60 Minuten schmoren.",
+   "Mit Salz und Zucker abschmecken."
+  ],
+  "steps": [
+   {
+    "id": 1,
+    "title": "Hobeln den Rotkohl",
+    "lines": [
+     3
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 2,
+    "title": "Schälen und würfeln die Äpfel",
+    "lines": [
+     4
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 3,
+    "title": "Hacken der Zwiebel",
+    "lines": [
+     4
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [],
+    "wait": "can_wait",
+    "minutes_from": "guess",
+    "flags": []
+   },
+   {
+    "id": 4,
+    "title": "Dünsten der Zwiebel",
+    "lines": [
+     5
+    ],
+    "minutes": 3,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     3
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 5,
+    "title": "Braten von Rotkohl und Äpfeln",
+    "lines": [
+     6
+    ],
+    "minutes": 5,
+    "hands_on": true,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     4
+    ],
+    "wait": "right_away",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 6,
+    "title": "Schmoren des Apfelrotkohls",
+    "lines": [
+     7
+    ],
+    "minutes": 60,
+    "hands_on": false,
+    "station": "burner",
+    "oven_c": null,
+    "after": [
+     5
+    ],
+    "wait": "can_wait",
+    "minutes_from": "recipe",
+    "flags": []
+   },
+   {
+    "id": 7,
+    "title": "Abschmecken mit Salz und Zucker",
+    "lines": [
+     8
+    ],
+    "minutes": 2,
+    "hands_on": true,
+    "station": "counter",
+    "oven_c": null,
+    "after": [
+     6,
+     1,
+     2
+    ],
+    "wait": "soon",
+    "minutes_from": "guess",
+    "flags": []
+   }
+  ],
+  "serve_hot": true,
+  "notes": []
+ }
+]
