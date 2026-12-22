@@ -56,7 +56,7 @@ async function readText() {
   if (!text) { $("reading").textContent = "Paste a recipe first, or use a photo."; return; }
   if (state.dishes.length >= 8) { $("reading").textContent = "Eight dishes is the limit. Remove one first."; return; }
   $("read").disabled = true;
-  $("reading").textContent = "Reading the recipe. This takes about half a minute.";
+  $("reading").textContent = "Reading the recipe. This can take a minute or two.";
   try {
     const id = `d${Date.now().toString(36)}`;
     const res = await fetch("api/read", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text, dish_id: id }) });

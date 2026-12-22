@@ -6,7 +6,7 @@
 A local AI model reads the recipes, a constraint solver plans them, and separate code checks the plan.
 Everything runs on your own computer, without an account or an API key.
 
-![A dinner of four dishes planned for 19:00](docs/screenshots/plan-light.png)
+<img src="docs/screenshots/plan-light.png" alt="A dinner of four dishes planned for 19:00" width="720">
 
 *Tischzeit* is German for "time to eat".
 
@@ -34,9 +34,11 @@ What I did not find elsewhere is a tool that shows its evidence:
 - **It plans again while you cook.** Press "5 more minutes" and the rest of the dinner moves around what is already in
   the oven.
 
-| Check each step against the recipe | Cook with it on your phone |
+| Check each step against the recipe | Cook with it |
 |---|---|
-| ![Steps with their source lines](docs/screenshots/review.png) | ![Cooking view on a phone](docs/screenshots/cook-phone.png) |
+| <img src="docs/screenshots/review.png" alt="Steps with their source lines" width="520"> | <img src="docs/screenshots/cook-phone.png" alt="Cooking view at phone width" width="230"> |
+
+There is also a [dark version](docs/screenshots/plan-dark.png).
 
 ## How it works
 
@@ -92,7 +94,60 @@ ollama pull qwen3-vl:8b-instruct
 
 ## Results
 
-@@RESULTS@@
+All numbers come from `qwen3-vl:8b-instruct` running locally on an Apple M5 with 16 GB of memory. The saved answers and
+scores are in [`evals/`](evals).
+
+### Reading recipes it has not seen
+
+Eight recipes from the Wikibooks Cookbook, by other authors and in their original wording. I wrote the correct answers
+before the model read them, then froze the prompt and rules and ran the test once.
+
+| | Model alone | With the checks |
+|---|---|---|
+| Steps found, citing the right line | 38 of 39 | 38 of 39 |
+| Stated time correct | 11 of 12 | **12 of 12** |
+| Place correct (stove, oven, counter) | 37 of 38 | 37 of 38 |
+| Hands-on or not | 37 of 38 | 37 of 38 |
+| Oven temperature | 6 of 6 | 6 of 6 |
+| "This must come before that" | 27 of 32 | 28 of 32 |
+| Times shown as *from the recipe* that are right | not shown | **12 of 12** |
+
+- **Order is the weak point.** Four links were missing. In the Yorkshire pudding recipe, for example, the reader does not
+  know that the oil must be hot before the batter goes in. Look at the "After" lines when you check a recipe.
+- The repair round, where the model sees its mistakes, changed no score in this test. The improvement came from the
+  plain code.
+- On the six recipes I wrote and used during development, the same version gets 25 of 25 times and 21 of 21 order links.
+  Rules were tuned on those, so the table above is the fair one.
+- After the test I changed one rule, so that a time stated once cannot vouch for two steps. The scores stayed the same.
+- Eight recipes are a small sample. Expect other mistakes on other recipes.
+
+### Planning: model, countdown or solver?
+
+The same 18 dinners of two or three dishes, in three different kitchens, checked by the same independent code. All three
+planners get the same steps.
+
+| Planner | Dinners without a clash | Broken rules per dinner | Mean length |
+|---|---|---|---|
+| Language model, asked for start times | 0 of 18 | 6.4 | 170 min |
+| Countdown, each dish on its own | 2 of 18 | 3.3 | 167 min |
+| **Solver (this app)** | **18 of 18** | **0** | 175 min |
+
+The model most often needs two pairs of hands at once or starts a step too early. This is an 8B model with one plain
+prompt; a larger one would do better. The solver's dinners take 8 minutes longer than the countdown because the
+countdown assumes a cook who can be in two places.
+
+### Reading a photo
+
+I tested one simulated photo of a printed page, tilted and unevenly lit. All ingredients, times and steps were copied
+correctly. One photo shows that the path works; it is not a measurement of accuracy. The app shows you the copied text
+before it goes on.
+
+### Speed
+
+Reading took between 23 and 114 seconds per answer (median 71) while other programs used the same model. Some recipes
+need a second answer. The solver
+plans the four-dish sample in about 0.2 seconds on an Apple M5 and all six development dishes in 0.5. It stops after six
+seconds and then uses the best plan it has.
 
 ## Limits
 

@@ -551,7 +551,7 @@
     "oven_c": null,
     "after": [],
     "wait": "can_wait",
-    "minutes_from": "recipe",
+    "minutes_from": "guess",
     "flags": []
    },
    {

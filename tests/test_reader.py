@@ -118,3 +118,10 @@ def test_empty_and_huge_text():
         reader.read_recipe("  \n ")
     with pytest.raises(llm.ModelError, match="too long"):
         reader.read_recipe("x" * 13_000)
+
+
+def test_one_stated_time_is_not_used_as_proof_for_two_steps(model):
+    model(answer(s(1, "Rinse the potatoes", [4], 10, hands=True), s(2, "Boil the potatoes", [4], 10, "burner", [1]),
+                 s(3, "Roast", [5], 50, "oven", [2], 220)))  # fmt: skip
+    dish = reader.read_recipe(RECIPE, repair=False)
+    assert [x.minutes_from for x in dish.steps] == ["guess", "recipe", "recipe"]

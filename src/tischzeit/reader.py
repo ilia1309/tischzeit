@@ -198,6 +198,7 @@ def check_reading(raw: dict, lines: list[str], dish_id: str) -> tuple[Dish, list
         s.lines = good
         _check_minutes(s, lines, cited, issues)
         _check_oven(s, lines)
+    _one_time_one_step(dish)
     for n, line in enumerate(lines, 1):
         if n not in cited and find_durations(line) and not _PREHEAT.search(line):
             if not _is_summary(line):
@@ -318,6 +319,24 @@ def _check_minutes(s: Step, lines: list[str], cited: list[int], issues: list[str
             f"but line {timed[0]} says {times[0][1]}."
         )
         s.minutes, s.minutes_from = times[0][1], "recipe"
+
+
+def _one_time_one_step(dish: Dish) -> None:
+    """A time that the recipe states once belongs to one step.
+
+    "Rinse the rice, bring to the boil (5 minutes)": if both steps claim the 5 minutes, waiting
+    is the likelier owner, and the hands-on step is only an estimate.
+    """
+    for s in dish.steps:
+        if not s.hands_on or s.minutes_from != "recipe":
+            continue
+        for other in dish.steps:
+            shared = set(s.lines) & set(other.lines)
+            same = other is not s and other.minutes_from == "recipe" and other.minutes == s.minutes
+            if same and shared and not other.hands_on:
+                stated = [t for n in s.lines for t in find_durations(dish.lines[n - 1])]
+                if sum(lo <= s.minutes <= hi for lo, hi in stated) == 1:
+                    s.minutes_from = "guess"
 
 
 def _check_oven(s: Step, lines: list[str]) -> None:

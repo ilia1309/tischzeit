@@ -1,17 +1,23 @@
 {
  "model": "qwen3-vl:8b-instruct",
  "summary": {
+  "model": {
+   "dinners": 18,
+   "without_a_clash": 0,
+   "broken_rules_per_dinner": 6.39,
+   "mean_length_min": 170
+  },
   "countdown": {
    "dinners": 18,
    "without_a_clash": 2,
-   "broken_rules_per_dinner": 3.94,
-   "mean_length_min": 166
+   "broken_rules_per_dinner": 3.33,
+   "mean_length_min": 167
   },
   "solver": {
    "dinners": 18,
    "without_a_clash": 18,
    "broken_rules_per_dinner": 0,
-   "mean_length_min": 173
+   "mean_length_min": 175
   }
  },
  "rows": [
@@ -21,14 +27,29 @@
     "Sunday roast chicken",
     "Crispy roast potatoes"
    ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "order",
+    "hands",
+    "oven temperature"
+   ],
+   "length": 125
+  },
+  {
+   "dinner": 0,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes"
+   ],
    "planner": "countdown",
    "broken": [
-    "oven temperature",
-    "oven temperature",
     "hands",
-    "hands"
+    "oven temperature",
+    "oven temperature"
    ],
-   "length": 127
+   "length": 129
   },
   {
    "dinner": 0,
@@ -38,7 +59,22 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 172
+   "length": 176
+  },
+  {
+   "dinner": 1,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "hands",
+    "hands"
+   ],
+   "length": 152
   },
   {
    "dinner": 1,
@@ -50,22 +86,34 @@
    "broken": [
     "hands",
     "hands",
-    "hands",
     "hands"
    ],
-   "length": 127
-  },
-  {
-   "dinner": 1,
-   "dishes": [
-    "Sunday roast chicken",
-    "Apfelrotkohl"
-   ],
-   "planner": "solver",
-   "broken": [],
    "length": 129
   },
   {
+   "dinner": 1,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 133
+  },
+  {
+   "dinner": 2,
+   "dishes": [
+    "Sunday roast chicken",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order"
+   ],
+   "length": 252
+  },
+  {
    "dinner": 2,
    "dishes": [
     "Sunday roast chicken",
@@ -84,6 +132,24 @@
    "planner": "solver",
    "broken": [],
    "length": 253
+  },
+  {
+   "dinner": 3,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "burners"
+   ],
+   "length": 67
   },
   {
    "dinner": 3,
@@ -95,10 +161,9 @@
    "broken": [
     "hands",
     "hands",
-    "hands",
     "hands"
    ],
-   "length": 75
+   "length": 77
   },
   {
    "dinner": 3,
@@ -108,7 +173,20 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 85
+   "length": 95
+  },
+  {
+   "dinner": 4,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "burners"
+   ],
+   "length": 252
   },
   {
    "dinner": 4,
@@ -129,6 +207,22 @@
    "planner": "solver",
    "broken": [],
    "length": 253
+  },
+  {
+   "dinner": 5,
+   "dishes": [
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners"
+   ],
+   "length": 32
   },
   {
    "dinner": 5,
@@ -161,13 +255,27 @@
     "Apfelrotkohl",
     "Weeknight salmon with rice"
    ],
-   "planner": "countdown",
+   "planner": "model",
    "broken": [
+    "order",
     "hands",
     "hands",
     "hands"
    ],
-   "length": 75
+   "length": 77
+  },
+  {
+   "dinner": 6,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "countdown",
+   "broken": [
+    "hands",
+    "hands"
+   ],
+   "length": 77
   },
   {
    "dinner": 6,
@@ -177,7 +285,24 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 75
+   "length": 87
+  },
+  {
+   "dinner": 7,
+   "dishes": [
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners"
+   ],
+   "length": 252
   },
   {
    "dinner": 7,
@@ -208,14 +333,30 @@
     "Crispy roast potatoes",
     "Apfelrotkohl"
    ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "oven temperature"
+   ],
+   "length": 145
+  },
+  {
+   "dinner": 8,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Apfelrotkohl"
+   ],
    "planner": "countdown",
    "broken": [
-    "oven temperature",
-    "oven temperature",
     "hands",
-    "hands"
+    "oven temperature",
+    "oven temperature"
    ],
-   "length": 127
+   "length": 129
   },
   {
    "dinner": 8,
@@ -226,7 +367,26 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 172
+   "length": 174
+  },
+  {
+   "dinner": 9,
+   "dishes": [
+    "Sunday roast chicken",
+    "Crispy roast potatoes",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "order",
+    "order",
+    "order",
+    "hands",
+    "oven temperature"
+   ],
+   "length": 252
   },
   {
    "dinner": 9,
@@ -237,10 +397,9 @@
    ],
    "planner": "countdown",
    "broken": [
+    "hands",
     "oven temperature",
     "oven temperature",
-    "hands",
-    "hands",
     "hands"
    ],
    "length": 253
@@ -263,6 +422,24 @@
     "Green beans with almonds",
     "Weeknight salmon with rice"
    ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners",
+    "hands"
+   ],
+   "length": 129
+  },
+  {
+   "dinner": 10,
+   "dishes": [
+    "Sunday roast chicken",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
    "planner": "countdown",
    "broken": [
     "hands",
@@ -277,7 +454,7 @@
     "burners",
     "hands"
    ],
-   "length": 127
+   "length": 129
   },
   {
    "dinner": 10,
@@ -288,7 +465,26 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 130
+   "length": 134
+  },
+  {
+   "dinner": 11,
+   "dishes": [
+    "Sunday roast chicken",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners"
+   ],
+   "length": 127
   },
   {
    "dinner": 11,
@@ -300,13 +496,10 @@
    "planner": "countdown",
    "broken": [
     "hands",
-    "hands",
-    "hands",
     "burners",
-    "hands",
     "hands"
    ],
-   "length": 127
+   "length": 129
   },
   {
    "dinner": 11,
@@ -317,7 +510,27 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 127
+   "length": 129
+  },
+  {
+   "dinner": 12,
+   "dishes": [
+    "Sunday roast chicken",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "steps",
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "hands",
+    "hands"
+   ],
+   "length": 282
   },
   {
    "dinner": 12,
@@ -355,6 +568,31 @@
     "Green beans with almonds",
     "Weeknight salmon with rice"
    ],
+   "planner": "model",
+   "broken": [
+    "steps",
+    "order",
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "burners"
+   ],
+   "length": 70
+  },
+  {
+   "dinner": 13,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Green beans with almonds",
+    "Weeknight salmon with rice"
+   ],
    "planner": "countdown",
    "broken": [
     "hands",
@@ -363,7 +601,7 @@
     "burners",
     "hands"
    ],
-   "length": 75
+   "length": 70
   },
   {
    "dinner": 13,
@@ -374,7 +612,26 @@
    ],
    "planner": "solver",
    "broken": [],
-   "length": 75
+   "length": 70
+  },
+  {
+   "dinner": 14,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "model",
+   "broken": [
+    "steps",
+    "order",
+    "hands",
+    "burners",
+    "burners",
+    "burners",
+    "burners"
+   ],
+   "length": 77
   },
   {
    "dinner": 14,
@@ -385,21 +642,39 @@
    ],
    "planner": "countdown",
    "broken": [
+    "hands"
+   ],
+   "length": 77
+  },
+  {
+   "dinner": 14,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Apfelrotkohl",
+    "Weeknight salmon with rice"
+   ],
+   "planner": "solver",
+   "broken": [],
+   "length": 82
+  },
+  {
+   "dinner": 15,
+   "dishes": [
+    "Crispy roast potatoes",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "steps",
+    "steps",
+    "order",
+    "hands",
+    "burners",
     "hands",
     "hands"
    ],
-   "length": 75
-  },
-  {
-   "dinner": 14,
-   "dishes": [
-    "Crispy roast potatoes",
-    "Apfelrotkohl",
-    "Weeknight salmon with rice"
-   ],
-   "planner": "solver",
-   "broken": [],
-   "length": 75
+   "length": 262
   },
   {
    "dinner": 15,
@@ -424,6 +699,30 @@
    "planner": "solver",
    "broken": [],
    "length": 253
+  },
+  {
+   "dinner": 16,
+   "dishes": [
+    "Green beans with almonds",
+    "Apfelrotkohl",
+    "Vanilla panna cotta with berries"
+   ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "burners",
+    "burners",
+    "hands",
+    "hands",
+    "burners",
+    "hands",
+    "burners",
+    "hands"
+   ],
+   "length": 254
   },
   {
    "dinner": 16,
@@ -462,11 +761,30 @@
     "Weeknight salmon with rice",
     "Vanilla panna cotta with berries"
    ],
+   "planner": "model",
+   "broken": [
+    "order",
+    "order",
+    "hands",
+    "hands",
+    "hands",
+    "burners",
+    "burners",
+    "burners"
+   ],
+   "length": 252
+  },
+  {
+   "dinner": 17,
+   "dishes": [
+    "Apfelrotkohl",
+    "Weeknight salmon with rice",
+    "Vanilla panna cotta with berries"
+   ],
    "planner": "countdown",
    "broken": [
+    "hands",
     "burners",
-    "hands",
-    "hands",
     "hands"
    ],
    "length": 253

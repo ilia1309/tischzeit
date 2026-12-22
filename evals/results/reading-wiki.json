@@ -1,0 +1,834 @@
+{
+ "model": "qwen3-vl:8b-instruct",
+ "set": "wiki",
+ "total": {
+  "model": {
+   "steps found": [
+    38,
+    39
+   ],
+   "time": [
+    11,
+    12
+   ],
+   "station": [
+    37,
+    38
+   ],
+   "hands": [
+    37,
+    38
+   ],
+   "oven": [
+    6,
+    6
+   ],
+   "order": [
+    27,
+    32
+   ],
+   "label": [
+    0,
+    0
+   ]
+  },
+  "checked": {
+   "steps found": [
+    38,
+    39
+   ],
+   "time": [
+    12,
+    12
+   ],
+   "station": [
+    37,
+    38
+   ],
+   "hands": [
+    37,
+    38
+   ],
+   "oven": [
+    6,
+    6
+   ],
+   "order": [
+    28,
+    32
+   ],
+   "label": [
+    12,
+    12
+   ]
+  },
+  "full": {
+   "steps found": [
+    38,
+    39
+   ],
+   "time": [
+    12,
+    12
+   ],
+   "station": [
+    37,
+    38
+   ],
+   "hands": [
+    37,
+    38
+   ],
+   "oven": [
+    6,
+    6
+   ],
+   "order": [
+    28,
+    32
+   ],
+   "label": [
+    12,
+    12
+   ]
+  }
+ },
+ "recipes": {
+  "wiki-roast-chicken": {
+   "model": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     3
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     3
+    ],
+    "label": [
+     1,
+     1
+    ]
+   },
+   "full": {
+    "steps found": [
+     4,
+     4
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     3,
+     3
+    ],
+    "label": [
+     1,
+     1
+    ]
+   }
+  },
+  "wiki-mashed-potatoes": {
+   "model": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     1,
+     1
+    ]
+   },
+   "full": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     1,
+     1
+    ]
+   }
+  },
+  "wiki-cauliflower-cheese": {
+   "model": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     2,
+     2
+    ]
+   },
+   "full": {
+    "steps found": [
+     5,
+     5
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     5,
+     5
+    ],
+    "hands": [
+     5,
+     5
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     4,
+     4
+    ],
+    "label": [
+     2,
+     2
+    ]
+   }
+  },
+  "wiki-onion-soup": {
+   "model": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     5,
+     5
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     5,
+     5
+    ],
+    "label": [
+     3,
+     3
+    ]
+   },
+   "full": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     3,
+     3
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     5,
+     5
+    ],
+    "label": [
+     3,
+     3
+    ]
+   }
+  },
+  "wiki-rice-pudding": {
+   "model": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     1,
+     1
+    ]
+   },
+   "full": {
+    "steps found": [
+     3,
+     3
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     3,
+     3
+    ],
+    "hands": [
+     3,
+     3
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     2,
+     2
+    ],
+    "label": [
+     1,
+     1
+    ]
+   }
+  },
+  "wiki-apple-crisp": {
+   "model": {
+    "steps found": [
+     4,
+     5
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     1,
+     4
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     4,
+     5
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     2,
+     4
+    ],
+    "label": [
+     1,
+     1
+    ]
+   },
+   "full": {
+    "steps found": [
+     4,
+     5
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     4,
+     4
+    ],
+    "hands": [
+     4,
+     4
+    ],
+    "oven": [
+     1,
+     1
+    ],
+    "order": [
+     2,
+     4
+    ],
+    "label": [
+     1,
+     1
+    ]
+   }
+  },
+  "wiki-chocolate-mousse": {
+   "model": {
+    "steps found": [
+     7,
+     7
+    ],
+    "time": [
+     0,
+     1
+    ],
+    "station": [
+     6,
+     7
+    ],
+    "hands": [
+     6,
+     7
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     6,
+     7
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     7,
+     7
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     6,
+     7
+    ],
+    "hands": [
+     6,
+     7
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     6,
+     7
+    ],
+    "label": [
+     1,
+     1
+    ]
+   },
+   "full": {
+    "steps found": [
+     7,
+     7
+    ],
+    "time": [
+     1,
+     1
+    ],
+    "station": [
+     6,
+     7
+    ],
+    "hands": [
+     6,
+     7
+    ],
+    "oven": [
+     0,
+     0
+    ],
+    "order": [
+     6,
+     7
+    ],
+    "label": [
+     1,
+     1
+    ]
+   }
+  },
+  "wiki-yorkshire-pudding": {
+   "model": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     5
+    ],
+    "label": [
+     0,
+     0
+    ]
+   },
+   "checked": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     5
+    ],
+    "label": [
+     2,
+     2
+    ]
+   },
+   "full": {
+    "steps found": [
+     6,
+     6
+    ],
+    "time": [
+     2,
+     2
+    ],
+    "station": [
+     6,
+     6
+    ],
+    "hands": [
+     6,
+     6
+    ],
+    "oven": [
+     2,
+     2
+    ],
+    "order": [
+     4,
+     5
+    ],
+    "label": [
+     2,
+     2
+    ]
+   }
+  }
+ }
+}
