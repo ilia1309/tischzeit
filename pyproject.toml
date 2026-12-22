@@ -1,0 +1,41 @@
+[project]
+name = "tischzeit"
+version = "0.1.0"
+description = "Turns several recipes into one cooking timeline that fits your kitchen. Local AI reads, a solver plans, separate code checks."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "pydantic>=2.8",
+  "httpx>=0.27",
+  "ortools>=9.11",
+  "pillow>=10.4",
+  "python-multipart>=0.0.18",
+]
+
+[project.scripts]
+tischzeit = "tischzeit.app:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "hypothesis>=6.100", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tischzeit"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"evals/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
